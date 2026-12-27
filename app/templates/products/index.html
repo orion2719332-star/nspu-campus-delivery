@@ -1,0 +1,135 @@
+{% extends "base.html" %} {% block title %}Products | NSPU Campus Delivery{%
+endblock %} {% block styles %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/products.css') }}"
+/>
+{% endblock %} {% block content %}
+
+<section class="products-page">
+  <div class="container">
+    <div class="products-heading">
+      <h1>Our Products</h1>
+      <p>Find what you need for your campus life.</p>
+    </div>
+
+    <form
+      method="GET"
+      action="{{ url_for('products.list_products') }}"
+      class="product-search"
+    >
+      <input
+        type="search"
+        name="q"
+        placeholder="Search products..."
+        value="{{ search_query }}"
+        aria-label="Search products"
+      />
+
+      {% if selected_category_id %}
+      <input type="hidden" name="category" value="{{ selected_category_id }}" />
+      {% endif %}
+
+      <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+
+    <div class="category-filters">
+      <a
+        href="{{ url_for('products.list_products', q=search_query or None) }}"
+        class="filter-link {% if not selected_category_id %}active{% endif %}"
+      >
+        All Products
+      </a>
+
+      {% for category in categories %}
+
+      <a
+        href="{{ url_for(
+            'products.list_products',
+            category=category.id,
+            q=search_query or None
+          ) }}"
+        class="filter-link {% if selected_category_id == category.id %}active{% endif %}"
+      >
+        {{ category.name }}
+      </a>
+
+      {% endfor %}
+    </div>
+
+    <div class="products-result">
+      <h2>Available Products</h2>
+      <p>{{ products|length }} products found</p>
+    </div>
+
+    <div class="products-grid">
+      {% for product in products %}
+
+      <article class="product-card">
+        <a
+          href="{{ url_for('products.product_detail', product_id=product.id) }}"
+          class="product-image"
+        >
+          {% if product.image_path %}
+          <img
+            src="{{ url_for('static', filename=product.image_path) }}"
+            alt="{{ product.name }}"
+            loading="lazy"
+          />
+          {% else %}
+          <span>🛍️</span>
+          {% endif %}
+        </a>
+
+        <div class="product-info">
+          <span class="product-category"> {{ product.category.name }} </span>
+
+          <h3>
+            <a
+              href="{{ url_for(
+                'products.product_detail',
+                product_id=product.id
+              ) }}"
+            >
+              {{ product.name }}
+            </a>
+          </h3>
+
+          <p>{{ product.description or "Available for campus delivery." }}</p>
+
+          <strong class="product-price">
+            {{ "{:,}".format(product.selling_price) }} MMK
+          </strong>
+
+          <a
+            href="{{ url_for(
+                'products.product_detail',
+                product_id=product.id
+              ) }}"
+            class="btn btn-primary product-button"
+          >
+            View Details
+          </a>
+        </div>
+      </article>
+
+      {% else %}
+
+      <div class="empty-message">
+        <h3>No products found</h3>
+        <p>Try another search or category.</p>
+
+        <a
+          href="{{ url_for('products.list_products') }}"
+          class="btn btn-primary"
+        >
+          View All Products
+        </a>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}

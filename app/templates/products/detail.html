@@ -1,0 +1,47 @@
+{% extends "base.html" %} {% block title %}{{ product.name }} | NSPU Campus
+Delivery{% endblock %} {% block content %}
+
+<section class="products-page">
+  <div class="container">
+    <p>
+      <a href="{{ url_for('products.list_products') }}"> ← Back to Products </a>
+    </p>
+
+    <div class="product-detail">
+      <div class="product-detail-image">
+        {% if product.image_path %}
+        <img
+          src="{{ url_for('static', filename=product.image_path) }}"
+          alt="{{ product.name }}"
+        />
+        {% else %}
+        <span>🛍️</span>
+        {% endif %}
+      </div>
+
+      <div class="product-detail-info">
+        <span class="product-category"> {{ product.category.name }} </span>
+
+        <h1>{{ product.name }}</h1>
+
+        <p>{{ product.description or "Available for campus delivery." }}</p>
+
+        <h2 class="product-price">
+          {{ "{:,}".format(product.selling_price) }} MMK
+        </h2>
+
+        <p>
+          {% if product.stock_quantity is none %} Availability: Contact us {%
+          elif product.stock_quantity > 0 %} Availability: In Stock {% else %}
+          Availability: Out of Stock {% endif %}
+        </p>
+
+        <p class="detail-notice">
+          Shopping cart functionality will be added in the next phase.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
