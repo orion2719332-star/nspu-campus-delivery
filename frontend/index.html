@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0ea5e9">
+  <title>Products — NSPU Campus Delivery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-logo">N</span>
+      <span class="brand-text">
+        <span class="brand-title">NSPU</span>
+        <span class="brand-sub">Campus Delivery</span>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="index.html" class="nav-link active">Products</a>
+      <button class="nav-link" id="openRequestBtn">Request Anything</button>
+      <a href="orders.html" class="nav-link">My Orders</a>
+    </nav>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="cartBtn" aria-label="Open Cart">
+        🛒<span class="badge" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn profile-btn" aria-label="Profile">👤</button>
+    </div>
+  </div>
+
+  <div class="mobile-nav-row">
+    <a href="index.html" class="nav-link active">Products</a>
+    <button class="nav-link" id="openRequestBtnMobile">Request Anything</button>
+    <a href="orders.html" class="nav-link">My Orders</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-heading">
+    <h1>Products</h1>
+    <div class="underline"></div>
+  </div>
+
+  <div class="search-bar">
+    <input type="search" id="searchInput" placeholder="Search products..." autocomplete="off">
+    <button class="search-btn" id="searchBtn" aria-label="Search">🔍</button>
+  </div>
+
+  <!-- Mobile category chips -->
+  <div class="mobile-cats" id="mobileCats"></div>
+
+  <!-- Mobile sort & price filter bar -->
+  <div class="mobile-filter-bar">
+    <button class="price-toggle-btn" id="priceToggleBtn">Price Range ▾</button>
+    <div class="sort-wrap">
+      <span>Sort By:</span>
+      <select class="sort-select" id="sortSelectMobile">
+        <option value="popular">Popular</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="name">Name (A–Z)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="mobile-price-box" id="mobilePriceBox">
+    <div class="price-labels">
+      <span>0 MMK</span>
+      <span id="mobileMaxLabel">20,000 MMK</span>
+    </div>
+    <input type="range" id="mobilePriceRange" class="range-slider" min="0" max="20000" step="500" value="20000">
+  </div>
+
+  <div class="shop-layout">
+    <!-- Desktop Left Sidebar -->
+    <aside class="sidebar">
+      <div class="side-card">
+        <h2>Categories</h2>
+        <div class="cat-list" id="desktopCats"></div>
+      </div>
+
+      <div class="side-card">
+        <h2>Price Range</h2>
+        <div class="price-labels">
+          <span>0 MMK</span>
+          <span id="desktopMaxLabel">20,000 MMK</span>
+        </div>
+        <input type="range" id="desktopPriceRange" class="range-slider" min="0" max="20000" step="500" value="20000">
+        <div class="price-range-caption" id="desktopPriceCaption">0 MMK — 20,000 MMK</div>
+      </div>
+    </aside>
+
+    <!-- Main Products Grid -->
+    <section class="products-area">
+      <div class="products-toolbar">
+        <div class="products-count" id="productsCount">All Products (0)</div>
+        <div class="sort-wrap">
+          <span>Sort By:</span>
+          <select class="sort-select" id="sortSelectDesktop">
+            <option value="popular">Popular</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </div>
+</main>
+<!-- Floating Cart Button (Mobile) -->
+<button class="fab-cart" id="fabCart" aria-label="Open Cart">
+  🛒<span class="badge" id="fabCartCount">0</span>
+</button>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Cart Sheet -->
+<aside class="sheet" id="cartSheet" aria-hidden="true">
+  <div class="sheet-header">
+    <h2>Your Cart</h2>
+    <button class="close-btn" id="closeCartBtn" aria-label="Close">✕</button>
+  </div>
+
+  <div class="sheet-body" id="cartItems"></div>
+
+  <form class="checkout" id="checkoutForm">
+    <input type="text" name="customer_name" placeholder="Full Name" required>
+    <input type="tel" name="phone" placeholder="Phone Number">
+    <input type="text" name="location" placeholder="Delivery Location (e.g., Library)" required>
+    <textarea name="note" rows="2" placeholder="Note (optional)"></textarea>
+
+    <div class="total-row">
+      <span>Total</span>
+      <strong id="cartTotal">0 MMK</strong>
+    </div>
+
+    <button type="submit" class="btn-primary">Place Order</button>
+  </form>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script src="products.js"></script>
+</body>
+</html>
